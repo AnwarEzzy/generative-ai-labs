@@ -1,0 +1,12 @@
+.env
+.venv/
+.deps/
+.langgraph_api/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+agentic_ai_with_langchain_V3.ipynb
+demo-langgraph.ipynb
+# Les petits manuels et figures pédagogiques font partie du livrable.
+!data/

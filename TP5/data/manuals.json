@@ -1,0 +1,8 @@
+[
+  {"source":"PX-200 p. 4", "product":"PX-200", "text":"Pour connecter l'imprimante au Wi-Fi, ouvrez Réglages > Réseau > Wi-Fi. Sélectionnez votre réseau et saisissez son mot de passe sur l'écran de l'appareil."},
+  {"source":"PX-200 p. 7", "product":"PX-200", "text":"Si le voyant triangle avec point d'exclamation clignote, vérifiez le bac à papier. Rechargez le bac ou retirez délicatement le papier coincé, puis appuyez une fois sur Reprendre."},
+  {"source":"PX-200 fig. 2 (p. 7)", "product":"PX-200", "figure":"fig_px200_triangle.png", "text":"Pictogramme triangle avec point d'exclamation : alerte d'alimentation papier. Quand il clignote, vérifiez le bac et le chemin du papier."},
+  {"source":"PX-200 p. 9", "product":"PX-200", "text":"Un pictogramme goutte fixe signale un niveau d'encre bas. Ouvrez le menu Consommables pour identifier la cartouche à remplacer."},
+  {"source":"PX-200 fig. 3 (p. 9)", "product":"PX-200", "figure":"fig_px200_encre.png", "text":"Pictogramme goutte d'encre : niveau d'encre bas. Contrôlez l'état des cartouches dans Consommables."},
+  {"source":"TV-310 p. 5", "product":"TV-310", "text":"Un écran sans signal indique que la source choisie ne reçoit aucun signal. Vérifiez le câble HDMI, puis sélectionnez l'entrée correspondante avec le bouton Source."}
+]
