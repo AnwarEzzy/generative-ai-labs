@@ -1,0 +1,44 @@
+{
+  "name": "TP5 — Agent MCP et catalogue",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Chat",
+      "id": "cc3ff482-3159-4638-99e6-8cc2337be3dd",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [0, 0],
+      "parameters": {"options": {}}
+    },
+    {
+      "name": "Agent TP5",
+      "id": "95f35809-c314-4370-94ac-d85f188c0d2f",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [280, 0],
+      "parameters": {"options": {"systemMessage": "Tu es l’assistant en français du TP5. Appelle fiche_employe pour les employés et chercher_catalogue pour les appareils. Conserve les sources retournées."}}
+    },
+    {
+      "name": "Ollama",
+      "id": "a68301cb-8927-457c-8f80-a707d2c04af4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [220, 220],
+      "parameters": {"model": "qwen3:4b", "options": {"temperature": 0}}
+    },
+    {
+      "name": "Outils MCP",
+      "id": "c82b9eaf-fb97-481a-a504-fc778abe0647",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [440, 220],
+      "parameters": {"endpointUrl": "http://127.0.0.1:24000/mcp", "serverTransport": "httpStreamable", "authentication": "none", "include": "all", "options": {}}
+    }
+  ],
+  "connections": {
+    "Chat": {"main": [[{"node": "Agent TP5", "type": "main", "index": 0}]]},
+    "Ollama": {"ai_languageModel": [[{"node": "Agent TP5", "type": "ai_languageModel", "index": 0}]]},
+    "Outils MCP": {"ai_tool": [[{"node": "Agent TP5", "type": "ai_tool", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}
