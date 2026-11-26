@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "bases": "./graph_basics.py:graph",
+    "rag_manuel": "./rag_graph.py:graph"
+  },
+  "env": ".env"
+}
