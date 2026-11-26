@@ -58,11 +58,14 @@ def dynamic_model(request, handler):
 
 @dynamic_prompt
 def prompt_par_contexte(request):
-    # Le décorateur dynamic_prompt reçoit l'état courant à chaque appel.
     has_manual = any(t.name == "rechercher_manuel" for t in request.tools)
     if has_manual:
-        return "Tu es l’assistant du SAV fictif. Pour dépanner, appelle rechercher_manuel, cite les références retournées et reconnais les informations absentes."
-    return "Tu es l’assistant du TP. Réponds en français et utilise les outils lorsque la question le demande."
+        prompt = "Tu es l’assistant du SAV fictif. Pour dépanner, appelle rechercher_manuel, cite les références retournées et reconnais les informations absentes."
+    else:
+        prompt = "Tu es l’assistant du TP. Réponds en français et utilise les outils lorsque la question le demande."
+    if len(request.messages) > 1:
+        prompt += " Appuie-toi sur les tours précédents pour interpréter les questions de suivi."
+    return prompt
 
 
 @wrap_tool_call

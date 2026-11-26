@@ -21,10 +21,12 @@ def retrieve(question: str, limit: int = 3) -> list[dict]:
     records, vectorizer, matrix = index()
     scores = (matrix @ vectorizer.transform([question]).T).toarray().ravel()
     products = {r["product"] for r in records if r["product"].casefold() in question.casefold()}
-    ranked = sorted(range(len(records)), key=lambda i: -scores[i])
+    candidates = [i for i, record in enumerate(records) if not products or record["product"] in products]
+    ranked = sorted(candidates, key=lambda i: -scores[i])
+    cutoff = max(0.12, 0.72 * scores[ranked[0]])
     return [
         records[i] for i in ranked
-        if scores[i] >= 0.12 and (not products or records[i]["product"] in products)
+        if scores[i] >= cutoff
     ][:limit]
 
 
