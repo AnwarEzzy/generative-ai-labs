@@ -81,4 +81,6 @@ L'orchestrateur choisit une seule route selon la demande. L'agent documentaire a
 
 ## Vérification
 
-Les deux serveurs MCP doivent tourner pour exécuter `python validate.py`. Le script vérifie la mémoire, le garde-fou, l'erreur d'outil, l'approbation et le refus du REPL, les citations LangChain et Streamlit, les deux outils MCP, les deux figures et le routage SAV. La requête de Studio a également été exécutée via le serveur local LangGraph et a renvoyé la réponse et le message de l'outil. L'interface Studio, MCP Inspector, n8n et les appels externes à Ollama, Tavily et DuckDuckGo restent à vérifier dans leurs environnements respectifs.
+Les deux serveurs MCP doivent tourner pour exécuter `python validate.py`. Le script vérifie la mémoire, le garde-fou, l'erreur d'outil, l'approbation et le refus du REPL, les citations LangChain et Streamlit, les deux outils MCP, les deux figures et le routage SAV.
+
+Le chatbot a aussi été testé via le serveur local de Studio et avec Ollama (`qwen3:4b-instruct-2507-q4_K_M`). Dans les deux essais, la question sur le Wi-Fi du PX-200 a déclenché l'outil et produit une réponse citant la page 4. L'interface de Studio et le workflow n8n restent à tester. L'installation de MCP Inspector depuis npm et la requête DuckDuckGo se sont heurtées à des restrictions réseau. L'appel Tavily nécessite une clé.
